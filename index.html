@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GoShopery — Coming Soon</title>
+  <meta name="description" content="GoShopery is under development. It's coming soon — see you soon!" />
+  <meta property="og:title" content="GoShopery — Coming Soon" />
+  <meta property="og:description" content="GoShopery is under development. It's coming soon — see you soon!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://goshopery.com" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <!-- Tiny inline favicon (emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' x='0.1em' font-size='80'>🛍️</text></svg>"> 
+  <style>
+    :root{
+      --bg-1:#0ea5e9; /* brand accent */
+      --bg-2:#1e293b; /* slate */
+      --bg-3:#0f172a; /* deep */
+      --card:#0b1020a6;
+      --text:#e5e7eb; /* light */
+      --muted:#94a3b8;
+      --glow: 0 10px 40px rgba(14,165,233,.35);
+    }
+    * { box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; color:var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(14,165,233,.25), transparent 60%),
+                  radial-gradient(900px 600px at 90% 30%, rgba(99,102,241,.20), transparent 60%),
+                  radial-gradient(1000px 700px at 50% 90%, rgba(2,132,199,.25), transparent 60%),
+                  linear-gradient(180deg, var(--bg-2), var(--bg-3));
+      overflow: hidden;
+    }
+    .wrap{
+      min-height:100dvh; display:grid; place-items:center; padding: clamp(16px, 4vw, 48px);
+    }
+    .card{
+      width:min(800px, 92vw);
+      background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      backdrop-filter: blur(10px) saturate(120%);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 28px; padding: clamp(24px, 6vw, 48px);
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after{
+      content: ""; position:absolute; inset:-2px; border-radius: inherit; pointer-events:none;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(14,165,233,.0), rgba(14,165,233,.3), rgba(14,165,233,.0));
+      filter: blur(20px); opacity:.4; animation: spin 10s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(1turn);} }
+
+    .logo{
+      height:64px; width:64px; border-radius:18px; display:grid; place-items:center; margin-bottom: 16px;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7);
+      color:white; font-weight:800; letter-spacing:.5px; box-shadow: 0 8px 30px rgba(56,189,248,.35);
+    }
+    h1{
+      margin: 8px 0 6px; font-size: clamp(28px, 4.4vw, 44px); line-height:1.15;
+      text-shadow: 0 2px 24px rgba(14,165,233,.25);
+    }
+    p.lead{ color: var(--muted); font-size: clamp(16px, 2.3vw, 20px); margin: 10px 0 22px; }
+    .soon{
+      display:inline-flex; align-items:center; gap:.5ch; padding:8px 14px; border-radius:999px; border:1px dashed rgba(148,163,184,.35);
+      color:#e2e8f0; background: rgba(14,165,233,.08); color: #000;
+    }
+    .dots{ display:inline-grid; grid-auto-flow:column; gap:4px; margin-left:.25rem;}
+    .dots span{ width:6px; height:6px; border-radius:99px; background:#e2e8f0; opacity:.6; animation: bounce 1.4s infinite ease-in-out; }
+    .dots span:nth-child(2){ animation-delay:.2s }
+    .dots span:nth-child(3){ animation-delay:.4s }
+    @keyframes bounce{ 0%,80%,100%{ transform: translateY(0); opacity:.3 } 40%{ transform: translateY(-6px); opacity:1 } }
+
+    .bar{
+      position: relative; height: 10px; border-radius: 999px; overflow:hidden; background: rgba(100,116,139,.25);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.25);
+    }
+    .bar > i{
+      position:absolute; inset:0; transform-origin:left; animation: load 4s ease-in-out infinite; background: linear-gradient(90deg, #22d3ee, #38bdf8, #60a5fa);
+      filter: saturate(120%);
+    }
+    @keyframes load{ 0%{ transform:scaleX(.05)} 40%{ transform:scaleX(.75)} 60%{ transform:scaleX(.6)} 100%{ transform:scaleX(1)} }
+
+    .row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    .row small{ color: var(--muted); }
+
+    .cta{
+      display:inline-flex; gap:.6rem; align-items:center; border:1px solid rgba(255,255,255,.15);
+      padding:10px 16px; border-radius:12px; text-decoration:none; color:#0b1220; background: #e2f2ff;
+      box-shadow: 0 6px 16px rgba(14,165,233,.25);
+      font-weight: 600;
+    }
+    .cta:hover{ transform: translateY(-1px); }
+    .cta:active{ transform: translateY(0); }
+
+    footer{ margin-top: 18px; color: var(--muted); font-size: 14px; text-align:center; }
+
+    @media (prefers-color-scheme: light){
+      body{ background: radial-gradient(1200px 800px at 20% 0%, rgba(14,165,233,.12), transparent 60%), linear-gradient(180deg, #f8fafc, #e2e8f0); color:#0f172a }
+      .card{ background: rgba(255,255,255,.7); border-color: rgba(15,23,42,.07); }
+      .soon{ background: rgba(2,132,199,.08); }
+      .cta{ color:#0b1220; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <section class="card" aria-label="GoShopery Coming Soon">
+      <div class="logo" aria-hidden="true">GS</div>
+      <h1>GoShopery is under development</h1>
+      <p class="lead">We're crafting your shopping experience. It's coming soon — see you soon!</p>
+
+      <div class="soon" aria-live="polite">
+        Coming&nbsp;soon <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </div>
+
+      <div style="height:14px"></div>
+      <div class="bar" aria-hidden="true"><i></i></div>
+
+      <div style="height:18px"></div>
+      <div class="row">
+        <small>goshopery.com</small>
+        <!-- If you want a contact link, set the email address below -->
+        <!-- <a class="cta" href="mailto:hello@goshopery.com">Contact us</a> -->
+      </div>
+
+      <footer>
+        © <span id="year"></span> GoShopery. All rights reserved.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: lightweight confetti on first visit (toggle-friendly)
+    (function confetti(){
+      const enabled = false; // set to true to enable confetti
+      if(!enabled) return;
+      const c = document.createElement('canvas');
+      c.setAttribute('aria-hidden','true');
+      c.style.position='fixed'; c.style.inset=0; c.style.pointerEvents='none';
+      document.body.appendChild(c);
+      const ctx = c.getContext('2d'); let w, h; const pieces=[];
+      function resize(){ w=c.width=innerWidth*devicePixelRatio; h=c.height=innerHeight*devicePixelRatio; }
+      function addPiece(){ pieces.push({x:Math.random()*w, y:-20, r:4+Math.random()*6, vx:-1+Math.random()*2, vy:1+Math.random()*2, a:Math.random()*Math.PI}); }
+      function draw(){ ctx.clearRect(0,0,w,h); pieces.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.a+=.02; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=`hsl(${(p.x/w)*360},80%,60%)`; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r); ctx.restore();});
+        for(let i=pieces.length;i<120;i++) addPiece(); pieces.filter(p=>p.y<h+20);
+        requestAnimationFrame(draw);
+      }
+      addEventListener('resize', resize, {passive:true}); resize(); draw();
+      setTimeout(()=>{ c.remove(); removeEventListener('resize', resize); }, 4000);
+    })();
+  </script>
+</body>
+</html>
